@@ -4,7 +4,6 @@ from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-
 current_dir = dirname(abspath(__file__))
 wellknown_path = join(current_dir, ".well-known")
 historical_data = join(current_dir, "weather.json")
@@ -34,6 +33,12 @@ def countries():
 @app.get('/countries/{country}/{city}/{month}')
 def monthly_average(country: str, city: str, month: str):
     return data[country][city][month]
+
+@app.get('/countries/{country}/cities')
+def cities(country: str):
+    if country not in data:
+        return []
+    return list(data[country].keys())
 
 # Generate the OpenAPI schema:
 openapi_schema = app.openapi()

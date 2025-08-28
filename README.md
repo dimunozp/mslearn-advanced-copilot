@@ -77,3 +77,47 @@ Privacy information can be found at https://privacy.microsoft.com/en-us/
 
 Microsoft and any contributors reserve all other rights, whether under their respective copyrights, patents,
 or trademarks, whether by implication, estoppel or otherwise.
+
+# Cómo ejecutar el proyecto
+
+## Requisitos previos
+
+- Python 3.10
+- Instalar las dependencias del proyecto:
+
+```sh
+pip install -r requirements.txt
+```
+
+## Ejecutar la API
+
+Puedes iniciar el servidor FastAPI con Uvicorn usando el siguiente comando:
+
+```sh
+uvicorn main:app --reload
+```
+
+Esto iniciará el servidor en `http://127.0.0.1:8000`.
+
+## Probar la API
+
+Abre la documentación interactiva en tu navegador en:
+
+```
+http://127.0.0.1:8000/docs
+```
+
+## Ejecutar pruebas
+
+Para ejecutar los tests, usa:
+
+```sh
+pytest
+```
+
+Esto ejecutará los tests definidos en [test_main.py](test_main.py).
+
+## Notas
+
+- El archivo de datos meteorológicos es [weather.json](weather.json).
+- La API expone rutas para consultar países, ciudades y datos históricos de clima.
